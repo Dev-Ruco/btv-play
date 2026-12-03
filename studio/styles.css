@@ -23,3 +23,55 @@ body{background:#f6f3f8;color:#30233a;color-scheme:light}header{background:#4820
 /* Compact, programme-first episode editor. */#editor{width:min(710px,95vw);padding:20px 24px;max-height:92dvh}.editor-heading p{font-size:13px;color:#76677c;margin:4px 0}.editor-heading{align-items:center}.editor-heading h2{font-size:23px}#editor .fields{gap:12px;margin:16px 0}#editor label{font-size:13px;gap:5px}#editor input,#editor select,#editor textarea{font-size:15px;padding:9px 11px}.auto-cover{display:flex;align-items:center;gap:14px;border:1px solid #e5dce8;background:#f8f5fa;border-radius:9px;padding:10px}.auto-cover img{width:125px;aspect-ratio:16/9;object-fit:contain;border-radius:5px}.auto-cover div{display:grid;gap:4px}.auto-cover small{color:#76677c;font-size:12px}.media-fields{display:grid;gap:10px}.advanced{border-top:1px solid #e5dce8;padding:12px 0 0}.advanced summary{cursor:pointer;color:#6b318f;font-weight:650;font-size:13px}.editor-actions{position:sticky;bottom:-20px;background:white;border-top:1px solid #e5dce8;padding:12px 0;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;z-index:1}.editor-actions #save{width:auto}.editor-actions p{width:100%;color:#a12f40;font-size:13px;margin:0}#editor input:focus-visible,#editor select:focus-visible,#editor textarea:focus-visible{outline:2px solid #9f2a8d;outline-offset:1px}@media(max-width:650px){#editor{padding:15px}.editor-heading{flex-direction:row}.editor-actions{bottom:-15px}.editor-actions button{flex:1}.auto-cover img{width:95px}}
 
 .video-upload{padding:18px;border:1px dashed #9f2a8d!important;background:#faf7fb;border-radius:10px;text-align:center;gap:8px!important}.upload-title{font-size:15px;font-weight:750;color:#482052}.video-upload small,.upload-notice,#fileInfo{font-size:12px;color:#76677c;font-weight:400;overflow-wrap:anywhere}.upload-notice{margin:0}.video-upload input{background:white}.video-upload input::file-selector-button{font-size:13px}
+
+/* BTV Studio — editor with fixed header and actions, independent scrolling. */
+#editor{padding:0;width:min(850px,calc(100vw - 32px));max-height:min(92dvh,920px);overflow:hidden;border:1px solid #e2d8e7;border-radius:18px;box-shadow:0 24px 80px #21112d45}
+#editor::backdrop{background:#21112db0;backdrop-filter:blur(3px)}
+#contentForm{display:flex;flex-direction:column;max-height:min(92dvh,920px);min-height:0}
+#editor .editor-heading{flex:none;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;padding:22px 28px 18px;border-bottom:1px solid #eee8f1;background:white;gap:16px}
+.editor-kicker{display:block;color:#6b318f;font-size:10px;letter-spacing:.12em;font-weight:800;margin-bottom:5px}
+#editor .editor-heading h2{font-size:25px;letter-spacing:-.035em;line-height:1.2}
+#editor .editor-heading p{margin:6px 0 0;font-size:13px}
+#editor .editor-close{flex:none;width:40px;height:40px;min-height:40px;font-size:25px;line-height:1;padding:0;border-radius:10px;background:#f7f3f9}
+.editor-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:20px 28px 24px;scrollbar-gutter:stable}
+#editor .editor-grid{margin:0;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.editor-section{display:flex;align-items:center;gap:11px;margin:0 0 2px}
+.section-number{width:32px;height:32px;display:grid;place-items:center;background:#f1e9f6;color:#6b318f;font-size:12px;font-weight:800;border-radius:9px;flex:none}
+.editor-section h3{font-size:15px;line-height:1.25;margin:0;color:#30233a}
+.editor-section p{font-size:12px;margin:3px 0 0;color:#76677c}
+.media-heading{border-top:1px solid #eee8f1;padding-top:18px}
+#editor label{display:block;font-size:13px;font-weight:650;color:#403149}
+#editor label input:not([type=checkbox]),#editor label select,#editor label textarea{display:block;margin-top:7px}
+#editor input,#editor select,#editor textarea{min-height:44px;border-color:#ddd5e3;border-radius:10px;font-size:15px;padding:10px 13px;transition:border-color .15s,box-shadow .15s}
+#editor select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b318f' stroke-width='1.8'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;background-size:17px;padding-right:38px;cursor:pointer}
+#editor select:hover,#editor input:hover,#editor textarea:hover{border-color:#a98bb8}
+#editor textarea{resize:vertical;min-height:84px}
+#editor .check{display:flex;align-items:center;gap:9px}
+#editor .check input{min-height:0}
+.required-mark{color:#9f2a8d}
+#editor .auto-cover{padding:12px;background:#faf7fc;border-radius:12px}
+#editor .video-upload{padding:0;border:0!important;background:transparent;text-align:left;display:grid;gap:10px!important}
+.drop-zone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px;border:1.5px dashed #b89bc9;background:#faf7fc;border-radius:13px;transition:background .15s,border-color .15s}
+.drop-zone.is-dragging{background:#eee1f6;border-color:#6b318f;outline:2px solid #b89bc9}
+.upload-icon{width:34px;height:34px;padding:6px;background:#eee4f4;color:#6b318f;border-radius:10px}
+#editor .choose-video{background:#6b318f;color:white;border:0;min-height:40px;padding:8px 20px;margin:4px 0;font-weight:650;font-size:13px}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:-1px!important}
+.file-selected{display:grid;grid-template-columns:38px minmax(0,1fr) 36px;align-items:center;gap:10px;border:1px solid #e3d9e9;background:white;border-radius:11px;padding:11px}
+.file-symbol{display:grid;place-items:center;height:38px;border-radius:9px;background:#efe6f5;color:#6b318f}
+.file-selected strong,.file-selected small{display:block;overflow-wrap:anywhere}
+.file-selected strong{font-size:13px}.file-selected button{padding:0;min-height:36px;font-size:21px}
+#uploadProgress{padding:13px;background:#f7f2fa;border:1px solid #e8deee;border-radius:10px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#uploadPercent{font-size:13px;color:#6b318f}
+#uploadBar{width:100%;height:10px;accent-color:#6b318f;display:block}
+#editor .advanced{border:1px solid #e6dfea;border-radius:10px;padding:12px 14px}
+#editor .advanced summary{display:flex;gap:5px;flex-direction:column;position:relative;padding-right:24px;list-style:none}
+#editor .advanced summary::-webkit-details-marker{display:none}
+#editor .advanced summary::after{content:"+";position:absolute;right:0;top:0;font-size:20px;line-height:1}
+#editor .advanced[open] summary::after{content:"−"}
+#editor .advanced summary small{font-weight:400;font-size:12px;color:#76677c}
+#editor .editor-actions{flex:none;position:static;background:white;padding:14px 28px;border-top:1px solid #eee8f1;align-items:center;gap:10px}
+.editor-footer-note{font-size:12px;color:#76677c;margin-right:auto}
+#editor .editor-actions button{min-height:44px;padding:10px 18px;font-size:14px}
+#editorError{background:#fff0f1;border:1px solid #f0c6ce;padding:10px;border-radius:8px}
+@media(max-width:650px){#editor{width:calc(100vw - 16px);max-height:94dvh;border-radius:14px}#contentForm{max-height:94dvh}#editor .editor-heading{padding:16px 17px 14px}#editor .editor-heading h2{font-size:21px}.editor-scroll{padding:16px 17px;scrollbar-gutter:auto}#editor .editor-grid{grid-template-columns:minmax(0,1fr);gap:13px}#editor input,#editor select,#editor textarea{font-size:16px}#editor .editor-actions{padding:12px 17px;gap:8px}.editor-footer-note{width:100%;margin:0}#editor .editor-actions button{flex:1;min-width:0;padding:10px 6px;font-size:13px}}
