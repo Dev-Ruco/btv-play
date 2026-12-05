@@ -28,7 +28,7 @@ function showPlayer(o){
  const a=node('a','button secondary','Abrir vídeo na origem');a.href=u.href;a.rel='noopener noreferrer';root.append(a)
 }
 function poster(o){return safeUrl(BTVCovers.poster(o))?.href||null}
-function relatedCard(o){const a=node('a','related-card');a.href=link(o.id);const p=node('div','related-cover','BTV PLAY');const src=poster(o);if(src){const img=node('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();p.append(img)}const info=node('div','related-text');info.append(node('strong','',o.title),node('small','',[o.program,o.category].filter(Boolean).join(' · ')));a.append(p,info);return a}
+function relatedCard(o){const a=node('a','related-card');a.href=link(o.id);const p=node('div','related-cover','BTV PLAY');const src=poster(o);if(src){const img=node('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{const auto=BTVCovers.automatic(o.video_url);if(auto&&img.src!==auto)img.src=auto;else img.remove()};p.append(img)}const info=node('div','related-text');info.append(node('strong','',o.title),node('small','',[o.program,o.category].filter(Boolean).join(' · ')));a.append(p,info);return a}
 function copyFallback(text){const input=node('textarea');input.value=text;input.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch{}input.remove();return ok}
 function shares(o){
  const u=new URL(link(o.id),location.origin).href,feedback=$('#shareNotice');
