@@ -28,6 +28,8 @@ async function videoApi(payload){
     throw Error(message);
   }
   if(!r.data||r.data.error)throw Error(r.data?.error||'Resposta inválida do serviço de vídeo.');
+  // GET Video status differs from the webhook event enum.
+  if(payload.action==='status'){const status=Number(r.data.status);return {...r.data,status,ready:status===4||status===8};}
   return r.data;
 }
 
@@ -36,10 +38,9 @@ function videoStateLabel(s){
  if(s.error)return ['Estado indisponível · Actualizar para tentar novamente','error'];
  if(s.ready===true)return ['Vídeo pronto para publicar','ready'];
  const n=Number(s.status);
- if(n===5||n===8)return ['Falha no vídeo · substitua o ficheiro','error'];
- if(n===0||n===7)return ['Em fila de processamento','pending'];
- if(n===6)return ['Carregamento em curso','pending'];
- if(n===1||n===2||n===4){const p=Number(s.encodeProgress);return ['Em processamento'+(Number.isFinite(p)&&p>0?' · '+Math.min(100,Math.max(0,Math.round(p)))+'%':''),'pending']}
+ if(n===5||n===6)return ['Falha no vídeo · substitua o ficheiro','error'];
+ if(n===0||n===1)return ['Em fila de processamento','pending'];
+ if(n===2||n===3||n===7){const p=Number(s.encodeProgress);return ['Em processamento'+(Number.isFinite(p)&&p>0?' · '+Math.min(100,Math.max(0,Math.round(p)))+'%':''),'pending']}
  return ['A aguardar confirmação do processamento','pending'];
 }
 function paintVideoState(el,state){
@@ -122,7 +123,7 @@ async function isReady(value){
   if(!id)return true;
   const state=await videoApi({action:'status',videoId:id});
   videoStates.set(id,{state,at:Date.now()});paintAllVideoStates(id,state);
-  if(state.status===5||state.status===8)throw Error('O Bunny Stream não conseguiu processar este vídeo. Seleccione outro ficheiro.');
+  if(state.status===5||state.status===6)throw Error('O Bunny Stream não conseguiu processar este vídeo. Seleccione outro ficheiro.');
   return state.ready===true;
 }
 window.addEventListener('beforeunload',e=>{if(saving){e.preventDefault();e.returnValue=''}});
