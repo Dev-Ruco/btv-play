@@ -12,12 +12,12 @@ case "$origin" in
   *) origin="" ;;
 esac
 if [ -n "$origin" ] && printf '%s' "$origin" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]+)?$'; then
-  for page in /usr/share/nginx/html/index.html /usr/share/nginx/html/directo/index.html; do
+  for page in /usr/share/nginx/html/index.html /usr/share/nginx/html/directo/index.html /usr/share/nginx/html/video/index.html; do
     sed -i "s|__BTV_PUBLIC_ORIGIN__|$origin|g" "$page"
   done
 else
   echo "BTV_PUBLIC_URL is not set to a valid public origin; social previews require configuration." >&2
-  for page in /usr/share/nginx/html/index.html /usr/share/nginx/html/directo/index.html; do
+  for page in /usr/share/nginx/html/index.html /usr/share/nginx/html/directo/index.html /usr/share/nginx/html/video/index.html; do
     sed -i 's|__BTV_PUBLIC_ORIGIN__||g' "$page"
   done
 fi
