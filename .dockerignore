@@ -2,3 +2,5 @@
 .env
 *.zip
 node_modules
+
+deploy/btv-video-api/
