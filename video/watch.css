@@ -1,0 +1,39 @@
+/* Dedicated viewing page; the original player controls remain inside the provider. */
+.watch-page{background:#170e1e;min-height:100dvh}
+.watch-page [hidden]{display:none!important}
+.watch-shell{max-width:1540px;margin:0 auto;padding:24px clamp(18px,4vw,64px) 48px}
+.watch-back{display:inline-flex;align-items:center;gap:8px;color:#ddcbe9;font-size:14px;min-height:44px;margin-bottom:12px}
+.watch-back:hover{color:#fff}
+.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,335px);gap:28px;align-items:start}
+.watch-main,.watch-related{min-width:0}
+.watch-player{position:relative;width:100%;aspect-ratio:16/9;background:#080609;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.watch-player iframe,.watch-player video{display:block;width:100%;height:100%;border:0;object-fit:contain}
+.watch-player .watch-fallback{padding:18px;text-align:center;color:#e0cee8}
+.watch-details{padding:20px 0 0}
+.watch-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#e9baf3;margin:0 0 8px}
+.watch-details h1{font-size:clamp(23px,2.6vw,36px);line-height:1.24;margin:0 0 10px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.watch-meta{font-size:14px;color:#d9c8e3;margin:0 0 16px}
+.watch-actions{display:flex;gap:9px;flex-wrap:wrap}
+.watch-actions button,.watch-actions a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #725383;background:#392244;color:white;padding:9px 15px;min-height:44px;border-radius:9px;font-size:14px;font-weight:650}
+.watch-actions button:hover,.watch-actions a:hover{background:#51315f}
+.watch-feedback{color:#e0cee8;font-size:13px;margin:9px 0;min-height:0}
+.watch-feedback:empty{display:none}
+.watch-description{border-top:1px solid #483352;margin-top:22px;padding-top:18px}
+.watch-description h2,.watch-related h2{font-size:18px;letter-spacing:-.01em;margin:0 0 12px}
+.watch-description p{color:#dfd3e6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.watch-related h2{font-size:21px}
+#relatedNotice{color:#ddcbe9;font-size:13px}
+#relatedNotice:empty{display:none}
+#relatedList{display:grid;gap:15px}
+.related-card{display:grid;grid-template-columns:minmax(95px,44%) minmax(0,1fr);gap:11px;align-items:start;border-radius:9px}
+.related-card:hover strong{color:#f8ce59}
+.related-cover{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:#482052;border-radius:8px;overflow:hidden;color:#fff;font-size:12px;font-weight:800}
+.related-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.related-text{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}
+.related-text strong{font-size:14px;line-height:1.35}
+.related-text small{font-size:12px;color:#d0bfdc}
+.watch-notice{padding:32px 16px;text-align:center;border:1px solid #483352;border-radius:12px;color:#e0cee8}
+.watch-footer{padding:22px clamp(18px,4vw,64px);font-size:13px;background:#21112d;color:#d0bfdc}
+@media(max-width:950px){.watch-layout{grid-template-columns:minmax(0,1fr)}.watch-related{border-top:1px solid #483352;padding-top:20px}.related-card{grid-template-columns:minmax(110px,155px) minmax(0,1fr)}}
+@media(max-width:650px){.watch-shell{padding:8px 0 calc(28px + env(safe-area-inset-bottom))}.watch-back{padding:0 16px;margin:0 0 5px}.watch-layout{gap:22px}.watch-player{border-radius:0}.watch-details,.watch-related{padding-left:16px;padding-right:16px}.watch-details{padding-top:16px}.watch-details h1{font-size:22px}.watch-actions{gap:7px}.watch-actions button,.watch-actions a{font-size:13px;padding:9px 11px}.watch-notice{margin:0 16px}.watch-footer{padding-bottom:88px}.related-card{grid-template-columns:minmax(100px,40%) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.watch-page{scroll-behavior:auto}}
