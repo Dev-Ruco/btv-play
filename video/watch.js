@@ -1,7 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),id=new URLSearchParams(location.search).get('id')||'';
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-const covers={'BTV News':'btv-news.webp','Bom Dia Nacional':'bom-dia-nacional.webp','Janela Informativa':'janela-informativa.webp','Primeiro Apito':'primeiro-apito.webp','Orientação Jurídica':'orientacao-juridica.webp','Estrelas':'estrelas.webp','Meu Casamento':'meu-casamento.webp','Artes sem Fronteira':'artes-sem-fronteira.webp'};
 const fields='id,title,description,kind,category,program,season,episode,video_url,thumbnail_url,created_at';
 const node=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e};
 function safeUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u:null}catch{return null}}
@@ -28,8 +27,8 @@ function showPlayer(o){
  if(/\.(mp4|webm|ogg|m3u8)$/i.test(u.pathname)){const v=node('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=u.href;v.addEventListener('error',()=>{const p=node('p','watch-fallback','Não foi possível reproduzir este formato neste dispositivo.');root.replaceChildren(p)});root.append(v);return}
  const a=node('a','button secondary','Abrir vídeo na origem');a.href=u.href;a.rel='noopener noreferrer';root.append(a)
 }
-function poster(o){return Object.hasOwn(covers,o.program)?'/assets/images/'+covers[o.program]:safeUrl(o.thumbnail_url)?.href||null}
-function relatedCard(o){const a=node('a','related-card');a.href=link(o.id);const p=node('div','related-cover','BTV PLAY');const src=poster(o);if(src){const img=node('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();p.append(img)}const info=node('div','related-text');info.append(node('strong','',o.title),node('small','',[o.program,o.category].filter(Boolean).join(' · ')));a.append(p,info);return a}
+function poster(o){return safeUrl(BTVCovers.poster(o))?.href||null}
+function relatedCard(o){const a=node('a','related-card');a.href=link(o.id);const p=node('div','related-cover','BTV PLAY');const src=poster(o);if(src){const img=node('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{const auto=BTVCovers.automatic(o.video_url);if(auto&&img.src!==auto)img.src=auto;else img.remove()};p.append(img)}const info=node('div','related-text');info.append(node('strong','',o.title),node('small','',[o.program,o.category].filter(Boolean).join(' · ')));a.append(p,info);return a}
 function copyFallback(text){const input=node('textarea');input.value=text;input.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch{}input.remove();return ok}
 function shares(o){
  const u=new URL(link(o.id),location.origin).href,feedback=$('#shareNotice');
